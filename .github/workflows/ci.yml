@@ -1,0 +1,16 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  kraken:
+    uses: efrei-m2-kraken-bill-carel-hatim/kraken/.github/workflows/kraken.yml@main
+    secrets:
+      KRAKEN_DEPLOY_KEY: ${{ secrets.KRAKEN_DEPLOY_KEY }}
